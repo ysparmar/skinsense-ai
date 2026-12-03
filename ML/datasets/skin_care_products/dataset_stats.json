@@ -1,0 +1,47 @@
+{
+  "total_products": 710,
+  "sources": {
+    "Amazon India": 300,
+    "Skincare Catalog": 237,
+    "Nykaa India": 173
+  },
+  "products_with_inr_price": 473,
+  "products_with_real_inci": 111,
+  "total_reviews_linked": 68820,
+  "categories": {
+    "Moisturizer": 142,
+    "Cleanser": 108,
+    "Serum": 92,
+    "Mask": 90,
+    "Sun Protection": 76,
+    "Skin Care": 54,
+    "Toner": 42,
+    "Spot Treatment": 26,
+    "Exfoliator": 24,
+    "Eye Treatment": 16,
+    "nan": 6,
+    "Massage Oils": 5,
+    "Dry Skin": 4,
+    "Skin Brightening": 3,
+    "Normal Skin": 3,
+    "Skin Dryness": 3,
+    "Face Oils": 2,
+    "Oily Skin": 2,
+    "Combination Skin": 2,
+    "Facial Kits": 1,
+    "Soaps": 1,
+    "Beard & Moustache Care": 1,
+    "Combos @ Nykaa": 1,
+    "Anti Aging": 1,
+    "Pigmentation": 1,
+    "Acne Treatment": 1,
+    "Oil Control": 1,
+    "Pore Care": 1,
+    "Lip Treatment": 1
+  },
+  "inr_price_range": {
+    "min": 32.0,
+    "max": 9997.0,
+    "mean": 1909.16
+  }
+}
