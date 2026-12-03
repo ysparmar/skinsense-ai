@@ -17,6 +17,7 @@ from fastapi import FastAPI
 from a2wsgi import WSGIMiddleware
 
 from backend.app import create_app
+from backend.services.rag_service import RAGService
 
 # Register a @spaces.GPU function when running on Hugging Face ZeroGPU
 try:
@@ -41,6 +42,10 @@ class RestoreApiPrefix:
 
 
 flask_app = create_app()
+try:
+    RAGService.get_instance()._ensure_loaded()
+except Exception as exc:
+    print(f"[STARTUP] Deferred ChromaDB initialization: {exc}")
 api = FastAPI(title="SkinSenseAI API")
 api.mount("/api", WSGIMiddleware(RestoreApiPrefix(flask_app)))
 
@@ -49,7 +54,7 @@ with gr.Blocks(title="SkinSenseAI Backend") as demo:
         "# SkinSenseAI Backend API\n"
         "Flask + PyTorch + OpenCV + Scikit-learn API is running.\n\n"
         "- Health check: [`/api/health`](/api/health)\n"
-        "- Endpoints: `/api/analyze-image`, `/api/build-profile`, `/api/recommendations`, `/api/treatments`"
+        "- Endpoints: `/api/analyze-image`, `/api/build-profile`, `/api/recommendations`, `/api/treatments`, `/api/chat`"
     )
 
 app = gr.mount_gradio_app(api, demo, path="/")

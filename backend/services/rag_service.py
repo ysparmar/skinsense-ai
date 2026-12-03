@@ -33,6 +33,9 @@ class RAGService:
         return cls._instance
 
     def _ensure_loaded(self):
+        if not self.is_ready:
+            from ML.rag.index_chromadb import index_all
+            index_all()
         if self._client is None:
             if not self.chroma_dir.exists():
                 raise FileNotFoundError(

@@ -1,3 +1,14 @@
+---
+title: SkinSenseAI API
+emoji: ✨
+colorFrom: teal
+colorTo: blue
+sdk: gradio
+sdk_version: 6.33.0
+app_file: app.py
+pinned: false
+---
+
 # SkinSenseAI — Personalized Skincare Guide & Assistant
 
 SkinSenseAI is a web application that helps users understand their skin, explore suitable skincare products, build a daily morning and night routine, and ask follow-up skincare questions safely.

@@ -63,20 +63,20 @@ def chat():
         retrieval_query += " " + " ".join(safe_profile["primary_concerns"])
 
     rag = RAGService.get_instance()
-    if not rag.is_ready:
+    try:
+        retrieved = rag.retrieve(
+            query=retrieval_query,
+            skin_profile=safe_profile,
+            n_knowledge=3,
+            n_products=5,
+        )
+    except FileNotFoundError as e:
         return jsonify({
             "success": False,
             "error": "rag_unavailable",
-            "message": "Vector index not found. Run: python ML/rag/index_chromadb.py",
+            "message": str(e),
             "disclaimer": DISCLAIMER,
         }), 503
-
-    retrieved = rag.retrieve(
-        query=retrieval_query,
-        skin_profile=safe_profile,
-        n_knowledge=3,
-        n_products=5,
-    )
 
     # Check if severe case referral should be highlighted
     sev = str(safe_profile.get("acne_severity") or "").lower()
