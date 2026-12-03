@@ -1,6 +1,6 @@
 """
-app.py — Root entry point for Hugging Face Spaces (Gradio SDK - Free Tier).
-Mounts the Flask REST API at /api/* alongside a minimal Gradio status page at /.
+app.py — Root entry point for Hugging Face Spaces (Gradio SDK).
+Mounts the Flask REST API at /api/* alongside a Gradio status page at /.
 """
 
 import os
@@ -10,6 +10,17 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+# Import spaces before torch when running on Hugging Face ZeroGPU
+try:
+    import spaces
+
+    @spaces.GPU
+    def gpu_status_check():
+        return "GPU runtime ready"
+except ImportError:
+    def gpu_status_check():
+        return "CPU runtime ready"
+
 import torch  # Load torch before numpy/cv2
 import gradio as gr
 import uvicorn
@@ -18,16 +29,6 @@ from a2wsgi import WSGIMiddleware
 
 from backend.app import create_app
 from backend.services.rag_service import RAGService
-
-# Register a @spaces.GPU function when running on Hugging Face ZeroGPU
-try:
-    import spaces
-
-    @spaces.GPU
-    def gpu_predict_dummy():
-        return "ZeroGPU enabled"
-except ImportError:
-    pass
 
 
 class RestoreApiPrefix:
@@ -46,16 +47,21 @@ try:
     RAGService.get_instance()._ensure_loaded()
 except Exception as exc:
     print(f"[STARTUP] Deferred ChromaDB initialization: {exc}")
+
 api = FastAPI(title="SkinSenseAI API")
 api.mount("/api", WSGIMiddleware(RestoreApiPrefix(flask_app)))
 
 with gr.Blocks(title="SkinSenseAI Backend") as demo:
     gr.Markdown(
         "# SkinSenseAI Backend API\n"
-        "Flask + PyTorch + OpenCV + Scikit-learn API is running.\n\n"
+        "Flask + PyTorch + ChromaDB + Gemini API is running.\n\n"
         "- Health check: [`/api/health`](/api/health)\n"
         "- Endpoints: `/api/analyze-image`, `/api/build-profile`, `/api/recommendations`, `/api/treatments`, `/api/chat`"
     )
+    with gr.Row():
+        check_btn = gr.Button("Check Runtime")
+        status_out = gr.Textbox(label="Status", interactive=False)
+        check_btn.click(fn=gpu_status_check, inputs=None, outputs=status_out)
 
 app = gr.mount_gradio_app(api, demo, path="/")
 
