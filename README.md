@@ -1,7 +1,7 @@
 ---
 title: SkinSenseAI API
 emoji: ✨
-colorFrom: teal
+colorFrom: green
 colorTo: blue
 sdk: gradio
 sdk_version: 6.33.0
