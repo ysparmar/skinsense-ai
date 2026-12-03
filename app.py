@@ -7,6 +7,9 @@ import os
 import sys
 import pathlib
 
+# Disable Gradio SSR mode on Hugging Face Spaces so it doesn't collide with uvicorn on port 7860
+os.environ["GRADIO_SSR_MODE"] = "false"
+
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
@@ -63,8 +66,8 @@ with gr.Blocks(title="SkinSenseAI Backend") as demo:
         status_out = gr.Textbox(label="Status", interactive=False)
         check_btn.click(fn=gpu_status_check, inputs=None, outputs=status_out)
 
-app = gr.mount_gradio_app(api, demo, path="/")
+app = gr.mount_gradio_app(api, demo, path="/", ssr_mode=False)
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 7860))
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    uvicorn.run(app, host="0.0.0.0", port=port, reload=False)
